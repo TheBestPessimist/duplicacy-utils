@@ -262,6 +262,8 @@ e:(?i)(^Users|[^/]+Users[^/]+link)/[^/]+/\.?matplotlib/
 e:(?i)(^Users|[^/]+Users[^/]+link)/[^/]+/\.?ollama/
 e:(?i)(^Users|[^/]+Users[^/]+link)/[^/]+/\.?p2/
 e:(?i)(^Users|[^/]+Users[^/]+link)/[^/]+/\.?pgadmin./
+# Because the SonarQube MCP server of pi locks its H2 database while it runs
+e:(?i)(^Users|[^/]+Users[^/]+link)/[^/]+/\.pi/agent/mcp/sonarqube-storage/
 e:(?i)(^Users|[^/]+Users[^/]+link)/[^/]+/ApkProjects/
 e:(?i)(^Users|[^/]+Users[^/]+link)/[^/]+/IdeaSnapshots/
 
