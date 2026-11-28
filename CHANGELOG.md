@@ -1,4 +1,8 @@
 
+# 2026-11-28
+
+- Add new config variable `$mergeNotificationsIntoOneLine` which has to be used together with `$mergeNotificationsIntoOne`. The single line contains only the final status line
+
 # 2026-11-19
 
 - Update filters

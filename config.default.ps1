@@ -147,6 +147,10 @@ $duplicacyPruneExtraOptionsOffsite = " -all -storage $offsiteStorageName "
 # Basically you get a single notification at the end with the complete text instead of multiple notifications.
 $mergeNotificationsIntoOne = $false
 
+# If both $mergeNotificationsIntoOneLine and $mergeNotificationsIntoOne are both $true, then the single notification contains only 1 line with the status, eg:
+#   == Finished Duplicacy Backup: SUCCESS ✅ @ C:\duplicacy repositories\tbp-nuc.
+$mergeNotificationsIntoOneLine = $false
+
 # By default, log messages will be written to standard output and also to a log file.
 # If you want the backup script to operate in "quiet mode", for example when it is being called by cron,
 # set $doNotWriteToStdout to $true.
