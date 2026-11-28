@@ -76,10 +76,12 @@ function doTelegramNotification($message)
 
 function doPostRequest($url, $body)
 {
+    # Must send UTF-8 bytes because powershell 5.1 encodes a string body as ISO-8859-1 and replaces  emojis and other characters with "?" 🙄.
+    $bodyBytes = [System.Text.Encoding]::UTF8.GetBytes($body)
     doCall {
         Invoke-WebRequest `
         -UseBasicParsing `
-        -Body $body `
+        -Body $bodyBytes `
         -ContentType 'application/json' `
         -Method Post `
         -Uri $url | Format-List -Property StatusCode, StatusDescription, Content
