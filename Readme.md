@@ -69,6 +69,13 @@ The way the file is created, there should be no need to edit it currently, as it
     - send mail/notification with the statistics of the run (and other info)
     - save mail/notification password/token to windows credentials manager, not in plaintext or some temp file which is just dumb
 
+### To test a new branch
+```shell
+git fetch origin
+git switch the branch
+git pull 
+```
+    
 
 ### Changelog
 
