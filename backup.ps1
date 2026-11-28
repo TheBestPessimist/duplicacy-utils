@@ -234,7 +234,15 @@ function logFinishBackupProcess()
     else
     {
         $script:fullNotificationMessage += "$msg`n`n"
-        doRemoteNotifications $fullNotificationMessage
+        if ($mergeNotificationsIntoOneLine)
+        {
+            $statusEmoji = if ($globalSuccessStatus) { "✅" } else { "❌" }
+            doRemoteNotifications "== Finished ${scheduledTaskName}: $successStatusString $statusEmoji  @ $repositoryFolder"
+        }
+        else
+        {
+            doRemoteNotifications $fullNotificationMessage
+        }
         if ($doNotWriteToStdout -and !$globalSuccessStatus)
         {
             Write-Error "$fullNotificationMessage"
